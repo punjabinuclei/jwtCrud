@@ -9,6 +9,8 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import com.jwtCrud.jwtCrud.config.AuthEntryPoint;
+
 @Configuration
 public class SecurityConfig {
 
@@ -17,6 +19,9 @@ public class SecurityConfig {
 
     @Autowired
     AuthenticationProvider authenticationProvider;
+
+    @Autowired
+    AuthEntryPoint authEntryPoint;
 
     private final String[] WHITE_LIST_URL = { "/login" };
 
@@ -34,10 +39,13 @@ public class SecurityConfig {
 
         httpSecurity.authorizeHttpRequests(httpConfig -> {
 
-                httpConfig.requestMatchers(WHITE_LIST_URL).permitAll().anyRequest().authenticated();
+            httpConfig.requestMatchers(WHITE_LIST_URL).permitAll().anyRequest().authenticated();
         });
 
+        httpSecurity.exceptionHandling(exceptionConfig -> exceptionConfig.authenticationEntryPoint(authEntryPoint));
+        
         return httpSecurity.build();
+
     }
 
 }
