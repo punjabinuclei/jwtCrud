@@ -23,7 +23,7 @@ public class JwtUtil {
     }
 
     public String extractUsername(String token) {
-        Claims claims = extractAllClaims(token);
+        Claims claims = extractAllClaims(token);            
         return claims.getSubject();
     }
 
